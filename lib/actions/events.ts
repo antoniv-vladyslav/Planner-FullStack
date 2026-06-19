@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { authActionClient } from "@/lib/safe-action";
 import { prisma } from "@/lib/db/prisma";
+import { rateLimit } from "@/lib/rate-limit";
 import {
   eventInputSchema,
   eventUpdateSchema,
@@ -12,6 +13,9 @@ import {
 export const createEvent = authActionClient
   .inputSchema(eventInputSchema)
   .action(async ({ parsedInput, ctx }) => {
+    if (!rateLimit(`event:create:${ctx.userId}`, 60, 60 * 1000).ok) {
+      return { ok: false as const, error: "rateLimited" as const };
+    }
     await prisma.event.create({
       data: {
         title: parsedInput.title,

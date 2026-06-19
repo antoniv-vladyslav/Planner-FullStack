@@ -11,6 +11,10 @@ function at(dayOffset: number, hour: number) {
 }
 
 async function main() {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Refusing to seed in production");
+  }
+
   const email = "demo@planer.app";
   const passwordHash = await bcrypt.hash("demo12345", 12);
 

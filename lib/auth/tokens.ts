@@ -53,6 +53,9 @@ export async function issueRefreshToken(userId: string, family?: string) {
   await prisma.refreshToken.create({
     data: { userId, tokenHash: hashToken(raw), family: fam, expiresAt },
   });
+  await prisma.refreshToken.deleteMany({
+    where: { userId, expiresAt: { lt: new Date() } },
+  });
   return { raw, family: fam, expiresAt };
 }
 

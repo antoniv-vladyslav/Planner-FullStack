@@ -8,6 +8,7 @@ export async function getEvents(): Promise<EventDTO[]> {
   const events = await prisma.event.findMany({
     where: { userId, deletedAt: null },
     orderBy: { startsAt: "asc" },
+    take: 1000,
   });
 
   return events.map((event) => ({
