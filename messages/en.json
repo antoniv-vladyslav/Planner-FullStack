@@ -34,7 +34,8 @@
       "invalidData": "Please check your input",
       "invalidEmail": "Invalid email",
       "passwordsMismatch": "Passwords do not match",
-      "passwordTooShort": "At least 8 characters"
+      "passwordTooShort": "At least 8 characters",
+      "tooManyAttempts": "Too many attempts. Try again later."
     }
   },
   "events": {
@@ -73,5 +74,14 @@
       "deleteFailed": "Could not delete",
       "conflict": "Event changed elsewhere. Please refresh."
     }
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "An error occurred. Please try again.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "description": "Page not found",
+    "home": "Go home"
   }
 }

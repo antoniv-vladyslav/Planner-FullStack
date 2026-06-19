@@ -34,7 +34,8 @@
       "invalidData": "Перевірте введені дані",
       "invalidEmail": "Невірний email",
       "passwordsMismatch": "Паролі не збігаються",
-      "passwordTooShort": "Мінімум 8 символів"
+      "passwordTooShort": "Мінімум 8 символів",
+      "tooManyAttempts": "Забагато спроб. Спробуйте пізніше."
     }
   },
   "events": {
@@ -73,5 +74,14 @@
       "deleteFailed": "Не вдалося видалити",
       "conflict": "Подію змінено деінде. Оновіть сторінку."
     }
+  },
+  "error": {
+    "title": "Щось пішло не так",
+    "description": "Сталася помилка. Спробуйте ще раз.",
+    "retry": "Спробувати ще"
+  },
+  "notFound": {
+    "description": "Сторінку не знайдено",
+    "home": "На головну"
   }
 }
