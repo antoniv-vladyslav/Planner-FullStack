@@ -11,7 +11,11 @@ export const verifySession = cache(async () => {
   const payload = await verifyAccessToken(session.accessToken);
   if (!payload || payload.sub !== session.user.id) return null;
 
-  return { userId: session.user.id, email: session.user.email ?? null };
+  return {
+    userId: session.user.id,
+    email: session.user.email ?? null,
+    name: session.user.name ?? null,
+  };
 });
 
 export async function requireUser() {
