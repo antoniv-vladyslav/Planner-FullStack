@@ -4,7 +4,7 @@ import { IMPORTANCE_VALUES } from "@/lib/events/types";
 export const eventInputSchema = z.object({
   title: z.string().trim().min(1).max(200),
   description: z.string().trim().max(2000).optional(),
-  startsAt: z.coerce.date(),
+  startsAt: z.date(),
   importance: z.enum(IMPORTANCE_VALUES),
 });
 
