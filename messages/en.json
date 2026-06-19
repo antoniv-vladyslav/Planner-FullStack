@@ -1,0 +1,9 @@
+{
+  "common": {
+    "appName": "Event Planner"
+  },
+  "home": {
+    "title": "Event Planner",
+    "subtitle": "Calendar, list, importance and search across your events."
+  }
+}
