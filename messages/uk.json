@@ -5,5 +5,30 @@
   "home": {
     "title": "Планер подій",
     "subtitle": "Календар, список, важливість і пошук ваших подій."
+  },
+  "auth": {
+    "loginTitle": "Вхід",
+    "registerTitle": "Реєстрація",
+    "email": "Email",
+    "password": "Пароль",
+    "confirmPassword": "Підтвердьте пароль",
+    "name": "Ім'я",
+    "signIn": "Увійти",
+    "signUp": "Зареєструватися",
+    "signOut": "Вийти",
+    "or": "або",
+    "continueWithGoogle": "Продовжити з Google",
+    "noAccount": "Немає акаунту?",
+    "haveAccount": "Вже є акаунт?",
+    "registerLink": "Зареєструватися",
+    "loginLink": "Увійти",
+    "errors": {
+      "invalidCredentials": "Невірний email або пароль",
+      "emailTaken": "Цей email уже зайнятий",
+      "invalidData": "Перевірте введені дані",
+      "invalidEmail": "Невірний email",
+      "passwordsMismatch": "Паролі не збігаються",
+      "passwordTooShort": "Мінімум 8 символів"
+    }
   }
 }

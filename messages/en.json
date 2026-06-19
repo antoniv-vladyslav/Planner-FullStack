@@ -5,5 +5,30 @@
   "home": {
     "title": "Event Planner",
     "subtitle": "Calendar, list, importance and search across your events."
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "name": "Name",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out",
+    "or": "or",
+    "continueWithGoogle": "Continue with Google",
+    "noAccount": "No account?",
+    "haveAccount": "Already have an account?",
+    "registerLink": "Sign up",
+    "loginLink": "Sign in",
+    "errors": {
+      "invalidCredentials": "Invalid email or password",
+      "emailTaken": "This email is already taken",
+      "invalidData": "Please check your input",
+      "invalidEmail": "Invalid email",
+      "passwordsMismatch": "Passwords do not match",
+      "passwordTooShort": "At least 8 characters"
+    }
   }
 }
