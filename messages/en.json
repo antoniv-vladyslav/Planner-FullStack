@@ -1,10 +1,16 @@
 {
   "common": {
-    "appName": "Event Planner"
+    "appName": "Event Planner",
+    "theme": "Theme",
+    "language": "Language"
   },
   "home": {
     "title": "Event Planner",
     "subtitle": "Calendar, list, importance and search across your events."
+  },
+  "nav": {
+    "calendar": "Calendar",
+    "list": "List"
   },
   "auth": {
     "loginTitle": "Sign in",
