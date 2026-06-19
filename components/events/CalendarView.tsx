@@ -27,6 +27,10 @@ export default function CalendarView({ events }: { events: EventDTO[] }) {
   const openCreate = useUIStore((s) => s.openCreate);
   const [selected, setSelected] = useState<Date>(() => new Date());
 
+  const eventDays = useMemo(
+    () => new Set(events.map((e) => new Date(e.startsAt).toDateString())),
+    [events],
+  );
   const dayEvents = useMemo(
     () => events.filter((e) => isSameDay(new Date(e.startsAt), selected)),
     [events, selected],
@@ -34,10 +38,30 @@ export default function CalendarView({ events }: { events: EventDTO[] }) {
 
   return (
     <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
-      <Paper variant="outlined" sx={{ alignSelf: "flex-start" }}>
+      <Paper variant="outlined" sx={{ alignSelf: { xs: "center", md: "flex-start" } }}>
         <DateCalendar
           value={selected}
           onChange={(value) => value && setSelected(value)}
+          slotProps={{
+            day: (ownerState) => ({
+              sx: eventDays.has((ownerState.day as Date).toDateString())
+                ? {
+                    position: "relative",
+                    "&::after": {
+                      content: '""',
+                      position: "absolute",
+                      bottom: 4,
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      width: 5,
+                      height: 5,
+                      borderRadius: "50%",
+                      bgcolor: "primary.main",
+                    },
+                  }
+                : undefined,
+            }),
+          }}
         />
       </Paper>
       <Box sx={{ flex: 1, minWidth: 0 }}>
