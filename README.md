@@ -110,8 +110,12 @@ Server Actions are public POST endpoints, so security is enforced in depth:
 4. **Validation** — Zod on the server for every input.
 5. **Tokens** — access (15 min, jose JWT) + refresh (7 days) rotated on use, stored
    hashed (SHA-256) with reuse detection; bcrypt (cost 12) for passwords.
-6. **Headers** — CSP, HSTS, X-Frame-Options, etc.; rate limiting on login/register;
-   `server-only` on the data layer.
+6. **Headers** — CSP, HSTS, X-Frame-Options, etc.; rate limiting on login/register
+   and event creation; `server-only` on the data layer.
+
+> Rate limiting is in-memory (best-effort, single-instance) — use a shared store such
+> as Redis for multi-instance deployments. `X-Forwarded-For` is honored only when
+> `TRUST_PROXY=true`, which you should set only behind a reverse proxy that sanitizes it.
 
 ## i18n
 
