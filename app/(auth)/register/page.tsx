@@ -1,9 +1,8 @@
-import Link from "next/link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import MuiLink from "@mui/material/Link";
 import { getTranslations } from "next-intl/server";
 import RegisterForm from "@/components/auth/RegisterForm";
+import AppLink from "@/components/ui/AppLink";
 
 export default async function RegisterPage() {
   const t = await getTranslations("auth");
@@ -15,10 +14,7 @@ export default async function RegisterPage() {
       </Typography>
       <RegisterForm />
       <Typography variant="body2" sx={{ color: "text.secondary" }}>
-        {t("haveAccount")}{" "}
-        <MuiLink component={Link} href="/login">
-          {t("loginLink")}
-        </MuiLink>
+        {t("haveAccount")} <AppLink href="/login">{t("loginLink")}</AppLink>
       </Typography>
     </Stack>
   );
