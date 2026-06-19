@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db/prisma";
 import { verifyPassword } from "./password";
 import { loginSchema } from "@/lib/validation/auth.schema";
 import { rateLimit } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/request-ip";
 import { issueRefreshToken, rotateRefreshToken, signAccessToken } from "./tokens";
 
 const DUMMY_PASSWORD_HASH =
@@ -24,9 +25,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!parsed.success) return null;
         const { email, password } = parsed.data;
 
-        if (!rateLimit(`auth:${email.toLowerCase()}`, 10, 15 * 60 * 1000).ok) {
-          return null;
-        }
+        const ip = await clientIp();
+        if (!rateLimit(`auth:ip:${ip}`, 30, 15 * 60 * 1000).ok) return null;
+        if (!rateLimit(`auth:email:${email.toLowerCase()}`, 10, 15 * 60 * 1000).ok) return null;
 
         const user = await prisma.user.findUnique({ where: { email } });
         const valid = await verifyPassword(

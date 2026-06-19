@@ -1,12 +1,12 @@
 "use server";
 
-import { headers } from "next/headers";
 import { AuthError } from "next-auth";
 import { Prisma } from "@prisma/client";
 import { signIn, signOut } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db/prisma";
 import { hashPassword } from "@/lib/auth/password";
 import { rateLimit } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/request-ip";
 import {
   loginSchema,
   registerSchema,
@@ -19,18 +19,13 @@ type ActionResult = { error: string } | void;
 const FIFTEEN_MIN = 15 * 60 * 1000;
 const ONE_HOUR = 60 * 60 * 1000;
 
-async function clientIp() {
-  const store = await headers();
-  return store.get("x-forwarded-for")?.split(",").pop()?.trim() || "unknown";
-}
-
 export async function loginAction(input: LoginInput): Promise<ActionResult> {
   const parsed = loginSchema.safeParse(input);
   if (!parsed.success) return { error: "invalidCredentials" };
 
   const email = parsed.data.email.toLowerCase();
   const ip = await clientIp();
-  if (!rateLimit(`login:ip:${ip}`, 10, FIFTEEN_MIN).ok) return { error: "tooManyAttempts" };
+  if (!rateLimit(`login:ip:${ip}`, 20, FIFTEEN_MIN).ok) return { error: "tooManyAttempts" };
   if (!rateLimit(`login:email:${email}`, 5, FIFTEEN_MIN).ok) return { error: "tooManyAttempts" };
 
   try {
@@ -45,10 +40,13 @@ export async function registerAction(input: RegisterInput): Promise<ActionResult
   const parsed = registerSchema.safeParse(input);
   if (!parsed.success) return { error: "invalidData" };
 
-  const ip = await clientIp();
-  if (!rateLimit(`register:ip:${ip}`, 5, ONE_HOUR).ok) return { error: "tooManyAttempts" };
-
   const { name, email, password } = parsed.data;
+  const ip = await clientIp();
+  if (!rateLimit(`register:ip:${ip}`, 10, ONE_HOUR).ok) return { error: "tooManyAttempts" };
+  if (!rateLimit(`register:email:${email.toLowerCase()}`, 3, ONE_HOUR).ok) {
+    return { error: "tooManyAttempts" };
+  }
+
   const passwordHash = await hashPassword(password);
 
   try {

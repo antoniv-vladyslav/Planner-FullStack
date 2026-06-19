@@ -12,6 +12,7 @@ const envSchema = z.object({
   REFRESH_TOKEN_SECRET: z.string().min(32),
   ACCESS_TOKEN_TTL: z.string().default("15m"),
   REFRESH_TOKEN_TTL: z.string().default("7d"),
+  TRUST_PROXY: z.string().optional(),
 });
 
 function loadEnv() {

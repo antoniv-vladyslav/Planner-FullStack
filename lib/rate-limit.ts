@@ -2,6 +2,7 @@ import "server-only";
 
 type Entry = { count: number; resetAt: number };
 
+const MAX_KEYS = 10_000;
 const store = new Map<string, Entry>();
 let lastPrune = 0;
 
@@ -15,6 +16,7 @@ function prune(now: number) {
 export function rateLimit(key: string, limit: number, windowMs: number) {
   const now = Date.now();
   if (now - lastPrune > 60_000) prune(now);
+  if (store.size > MAX_KEYS) store.clear();
 
   const entry = store.get(key);
   if (!entry || entry.resetAt < now) {
