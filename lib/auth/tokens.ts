@@ -1,19 +1,29 @@
 import "server-only";
-import { createHash, randomBytes, randomUUID } from "crypto";
+import { createHmac, randomBytes, randomUUID } from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { prisma } from "@/lib/db/prisma";
 import { env } from "@/lib/env";
 
 const accessSecret = new TextEncoder().encode(env.ACCESS_TOKEN_SECRET);
 
-const ACCESS_TTL_SECONDS = 15 * 60;
-const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+function parseDurationMs(value: string, fallback: number): number {
+  const match = value.match(/^(\d+)([smhd])$/);
+  if (!match) return fallback;
+  const amount = Number(match[1]);
+  const unit = match[2];
+  const multiplier =
+    unit === "s" ? 1000 : unit === "m" ? 60_000 : unit === "h" ? 3_600_000 : 86_400_000;
+  return amount * multiplier;
+}
+
+const ACCESS_TTL_MS = parseDurationMs(env.ACCESS_TOKEN_TTL, 15 * 60 * 1000);
+const REFRESH_TTL_MS = parseDurationMs(env.REFRESH_TOKEN_TTL, 7 * 24 * 60 * 60 * 1000);
 
 export type AccessPayload = { sub: string; email?: string; exp: number };
 
 export async function signAccessToken(userId: string, email?: string) {
   const now = Math.floor(Date.now() / 1000);
-  const exp = now + ACCESS_TTL_SECONDS;
+  const exp = now + Math.floor(ACCESS_TTL_MS / 1000);
   const token = await new SignJWT({ email })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(userId)
@@ -33,7 +43,7 @@ export async function verifyAccessToken(token: string): Promise<AccessPayload | 
 }
 
 function hashToken(raw: string) {
-  return createHash("sha256").update(raw).digest("hex");
+  return createHmac("sha256", env.REFRESH_TOKEN_SECRET).update(raw).digest("hex");
 }
 
 export async function issueRefreshToken(userId: string, family?: string) {
