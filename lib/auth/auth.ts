@@ -5,7 +5,11 @@ import { authConfig } from "./auth.config";
 import { prisma } from "@/lib/db/prisma";
 import { verifyPassword } from "./password";
 import { loginSchema } from "@/lib/validation/auth.schema";
+import { rateLimit } from "@/lib/rate-limit";
 import { issueRefreshToken, rotateRefreshToken, signAccessToken } from "./tokens";
+
+const DUMMY_PASSWORD_HASH =
+  "$2b$12$gJmNNtyjpXeJ5syL4vILSuIIGRrPiPj2Ttfqc9aG0Ve1DZ1BhTqUO";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -19,10 +23,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const parsed = loginSchema.safeParse(credentials);
         if (!parsed.success) return null;
         const { email, password } = parsed.data;
+
+        if (!rateLimit(`auth:${email.toLowerCase()}`, 10, 15 * 60 * 1000).ok) {
+          return null;
+        }
+
         const user = await prisma.user.findUnique({ where: { email } });
-        if (!user?.passwordHash) return null;
-        const valid = await verifyPassword(password, user.passwordHash);
-        if (!valid) return null;
+        const valid = await verifyPassword(
+          password,
+          user?.passwordHash ?? DUMMY_PASSWORD_HASH,
+        );
+        if (!user?.passwordHash || !valid) return null;
         return { id: user.id, email: user.email, name: user.name, image: user.image };
       },
     }),
@@ -61,7 +72,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (token.sub) session.user.id = token.sub;
-      session.accessToken = token.accessToken;
       session.error = token.error;
       return session;
     },
