@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useSnackbar } from "notistack";
 import Button from "@mui/material/Button";
@@ -18,6 +19,7 @@ export default function DeleteDialog() {
   const t = useTranslations("events");
   const { enqueueSnackbar, closeSnackbar } = useSnackbar();
   const [pending, startTransition] = useTransition();
+  const router = useRouter();
 
   if (!event) return null;
 
@@ -29,14 +31,16 @@ export default function DeleteDialog() {
         return;
       }
       cancel();
+      router.refresh();
       enqueueSnackbar(t("deleted"), {
         action: (key) => (
           <Button
             color="inherit"
             size="small"
-            onClick={() => {
+            onClick={async () => {
               closeSnackbar(key);
-              void restoreEvent({ id: event.id });
+              await restoreEvent({ id: event.id });
+              router.refresh();
             }}
           >
             {t("undo")}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useSnackbar } from "notistack";
 import Dialog from "@mui/material/Dialog";
@@ -21,6 +22,7 @@ export default function EventFormDialog() {
   const t = useTranslations("events");
   const { enqueueSnackbar } = useSnackbar();
   const [pending, startTransition] = useTransition();
+  const router = useRouter();
 
   if (!dialog.open) return null;
   const isEdit = dialog.mode === "edit";
@@ -54,6 +56,7 @@ export default function EventFormDialog() {
         return;
       }
       enqueueSnackbar(isEdit ? t("updated") : t("created"), { variant: "success" });
+      router.refresh();
       close();
     });
   };
