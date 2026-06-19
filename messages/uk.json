@@ -36,5 +36,42 @@
       "passwordsMismatch": "Паролі не збігаються",
       "passwordTooShort": "Мінімум 8 символів"
     }
+  },
+  "events": {
+    "add": "Додати подію",
+    "edit": "Редагувати",
+    "delete": "Видалити",
+    "cancel": "Скасувати",
+    "save": "Зберегти",
+    "undo": "Повернути",
+    "createTitle": "Нова подія",
+    "editTitle": "Редагувати подію",
+    "deleteTitle": "Видалити подію?",
+    "deleteConfirm": "Видалити «{title}»? Цю дію можна повернути.",
+    "deleted": "Подію видалено",
+    "created": "Подію створено",
+    "updated": "Подію оновлено",
+    "search": "Пошук...",
+    "filter": "Важливість",
+    "all": "Усі",
+    "view": "Вигляд",
+    "noEventsThisDay": "Немає подій цього дня",
+    "empty": "Подій ще немає",
+    "fields": {
+      "title": "Назва",
+      "startsAt": "Дата та час",
+      "description": "Опис",
+      "importance": "Важливість"
+    },
+    "importance": {
+      "NORMAL": "Звичайна",
+      "IMPORTANT": "Важлива",
+      "CRITICAL": "Критична"
+    },
+    "errors": {
+      "saveFailed": "Не вдалося зберегти",
+      "deleteFailed": "Не вдалося видалити",
+      "conflict": "Подію змінено деінде. Оновіть сторінку."
+    }
   }
 }

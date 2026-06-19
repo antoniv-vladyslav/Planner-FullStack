@@ -36,5 +36,42 @@
       "passwordsMismatch": "Passwords do not match",
       "passwordTooShort": "At least 8 characters"
     }
+  },
+  "events": {
+    "add": "Add event",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "undo": "Undo",
+    "createTitle": "New event",
+    "editTitle": "Edit event",
+    "deleteTitle": "Delete event?",
+    "deleteConfirm": "Delete \"{title}\"? You can undo this.",
+    "deleted": "Event deleted",
+    "created": "Event created",
+    "updated": "Event updated",
+    "search": "Search...",
+    "filter": "Importance",
+    "all": "All",
+    "view": "View",
+    "noEventsThisDay": "No events on this day",
+    "empty": "No events yet",
+    "fields": {
+      "title": "Title",
+      "startsAt": "Date & time",
+      "description": "Description",
+      "importance": "Importance"
+    },
+    "importance": {
+      "NORMAL": "Normal",
+      "IMPORTANT": "Important",
+      "CRITICAL": "Critical"
+    },
+    "errors": {
+      "saveFailed": "Could not save",
+      "deleteFailed": "Could not delete",
+      "conflict": "Event changed elsewhere. Please refresh."
+    }
   }
 }

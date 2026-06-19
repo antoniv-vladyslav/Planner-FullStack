@@ -1,12 +1,8 @@
-import Typography from "@mui/material/Typography";
-import { getTranslations } from "next-intl/server";
+import { getEvents } from "@/lib/queries/events";
+import EventsView from "@/components/events/EventsView";
 
 export default async function CalendarPage() {
-  const t = await getTranslations("nav");
+  const events = await getEvents();
 
-  return (
-    <Typography variant="h4" sx={{ fontWeight: 700 }}>
-      {t("calendar")}
-    </Typography>
-  );
+  return <EventsView events={events} />;
 }
