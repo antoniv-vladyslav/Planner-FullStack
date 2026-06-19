@@ -1,7 +1,4 @@
-import NextAuth from "next-auth";
-import { authConfig } from "@/lib/auth/auth.config";
-
-export const { auth: proxy } = NextAuth(authConfig);
+export { auth as proxy } from "@/lib/auth/auth.edge";
 
 export const config = {
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
